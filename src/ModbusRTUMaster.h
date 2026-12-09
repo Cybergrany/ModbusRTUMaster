@@ -66,6 +66,12 @@ class ModbusRTUMaster {
     void setPreTxGapUsOnce(uint32_t extraGapUs);
     void setPostTxGapUsOnce(uint32_t extraGapUs);
 #endif
+#if defined(MBUS_CONGESTION_DIAG) && MBUS_CONGESTION_DIAG && \
+    defined(MBUS_RTU_COMM_HAS_TX_GATE_SNAPSHOT) && MBUS_RTU_COMM_HAS_TX_GATE_SNAPSHOT
+    uint32_t remainingTxGateUs(uint32_t nowUs) const {
+      return _rtuComm.remainingTxGateUs(nowUs);
+    }
+#endif
 #if defined(MBUS_DETAILED_METRICS) && MBUS_DETAILED_METRICS && \
     defined(MBUS_RTU_COMM_HAS_DEBUG_INFO) && MBUS_RTU_COMM_HAS_DEBUG_INFO
     const ModbusRTUComm::DebugInfo& debugInfo() const {
