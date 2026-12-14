@@ -14,6 +14,7 @@ fc69_single_register result=0 tx=00:45:07:06:12:34:be:ef:a9:e2 events=write(10) 
 fc69_multiple_coils result=0 tx=00:45:07:0f:12:34:00:0a:02:4d:03:93:6c events=lock,unlock,write(13) observed= exception=0
 fc69_multiple_registers result=0 tx=00:45:07:10:12:34:00:02:04:11:22:33:44:82:a9 events=lock,unlock,write(15) observed= exception=0
 fc69_raw result=0 tx=00:45:07:10:12:34:00:02:04:11:22:33:44:82:a9 events=lock,unlock,write(15) observed= exception=0
+fc69_group result=0 tx=00:45:00:10:f1:00:00:05:0a:01:01:00:00:1b:02:00:02:01:ff:f6:0f events=write(21) observed= exception=0
 write_failure_read result=5 tx=07:03:00:00:00:01:84:6c events=write(8) observed= exception=0
 write_failure_fc69 result=5 tx=00:45:07:05:00:00:ff:00:d8:88 events=write(10) observed= exception=0
 comm_timeout result=4 tx=07:03:00:00:00:01:84:6c events=write(8),read observed= exception=0

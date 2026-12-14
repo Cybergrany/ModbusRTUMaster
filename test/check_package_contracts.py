@@ -16,7 +16,7 @@ EXPECTED_DEPENDENCIES = {
     ),
     "ModbusRTUComm": (
         "https://github.com/Cybergrany/ModbusRTUComm.git"
-        "#e4f7269646f24faf06144677a64bffec995dc18b"
+        "#523f9807f629bfdb8d8b3c06337a198c5e148c79"
     ),
 }
 

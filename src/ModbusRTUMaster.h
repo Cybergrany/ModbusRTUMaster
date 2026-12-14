@@ -128,6 +128,28 @@ class ModbusRTUMaster {
         uint8_t targetId, uint8_t innerFc, const uint8_t* innerPdu,
         uint8_t innerLen, MBUS_RTU_MASTER_LOCK_TYPE* mut = nullptr);
 
+    // Reserved FC69 target zero carries an application record set. Keep the
+    // normal targeted APIs strict so no bad unit ID can turn into a group.
+    // The address is a format discriminator, never a slave register index.
+    ModbusRTUMasterError fc69WriteGroup(const uint8_t* payload, uint16_t bytes) {
+      if (!payload) return MODBUS_RTU_MASTER_INVALID_BUFFER;
+      if (!bytes || bytes > 2 * FC69_MAX_REGS || (bytes & 1U)) {
+        return MODBUS_RTU_MASTER_FC69_INVALID_QUANTITY;
+      }
+      ModbusADU adu;
+      adu.setUnitId(0);
+      adu.setFunctionCode(FC_TARGETED_BROADCAST);
+      adu.data[0] = 0;
+      adu.data[1] = 16;
+      adu.setDataRegister(2, 0xf100);
+      adu.setDataRegister(4, bytes / 2);
+      adu.data[6] = static_cast<uint8_t>(bytes);
+      for (uint16_t i = 0; i < bytes; ++i) adu.data[7 + i] = payload[i];
+      adu.setDataLen(static_cast<uint8_t>(7 + bytes));
+      return _rtuComm.writeAdu(adu) ? MODBUS_RTU_MASTER_SUCCESS
+                                      : MODBUS_RTU_MASTER_FRAME_ERROR;
+    }
+
     uint8_t getExceptionResponse();
 
   private:

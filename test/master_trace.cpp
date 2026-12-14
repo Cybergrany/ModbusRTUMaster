@@ -1,3 +1,4 @@
+#include <cassert>
 #include <iomanip>
 #include <iostream>
 #include <sstream>
@@ -166,6 +167,20 @@ int main() {
       0x12, 0x34, 0x00, 0x02, 0x04, 0x11, 0x22, 0x33, 0x44};
   result = master.fc69WriteRaw(7, 16, rawPdu, sizeof(rawPdu), &lock);
   emit("fc69_raw", result);
+
+  reset();
+  const uint8_t group[10] = {1, 1, 0, 0, 27, 2, 0, 2, 1, 255};
+  assert(master.fc69WriteGroup(nullptr, 2) == MODBUS_RTU_MASTER_INVALID_BUFFER);
+  for (uint16_t n : {0, 9, 246, 256})
+    assert(master.fc69WriteGroup(group, n) == MODBUS_RTU_MASTER_FC69_INVALID_QUANTITY);
+  assert(state().events.empty());
+  emit("fc69_group", master.fc69WriteGroup(group, sizeof(group)));
+  reset();
+  uint8_t maximum[244] = {};
+  assert(master.fc69WriteGroup(maximum, sizeof(maximum)) == MODBUS_RTU_MASTER_SUCCESS);
+  reset();
+  state().write_result = false;
+  assert(master.fc69WriteGroup(group, sizeof(group)) == MODBUS_RTU_MASTER_FRAME_ERROR);
 
   reset();
   state().write_result = false;

@@ -34,6 +34,8 @@ void setup() {
     (void)master.fc69WriteMultipleHoldingRegisters(
         7, 0, registers, 2, &bufferLock);
     (void)master.fc69WriteRaw(7, 16, rawPdu, sizeof(rawPdu), &bufferLock);
+    const uint8_t group[] = {1, 1, 0, 0, 7, 2, 0, 2, 1, 255};
+    (void)master.fc69WriteGroup(group, sizeof(group));
   }
 }
 
