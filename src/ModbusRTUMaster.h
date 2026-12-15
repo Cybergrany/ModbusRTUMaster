@@ -78,6 +78,11 @@ class ModbusRTUMaster {
       return _rtuComm.debugInfo();
     }
 #endif
+#if defined(MBUS_RTU_RX_DIAG) && MBUS_RTU_RX_DIAG
+    ModbusRTUComm::RxDiagnostics takeRxDiagnostics() {
+      return _rtuComm.takeRxDiagnostics();
+    }
+#endif
 #if defined(MBUS_RTU_COMM_HAS_RX_STACK_SNAPSHOT) && \
     MBUS_RTU_COMM_HAS_RX_STACK_SNAPSHOT
     ModbusRTUComm::RxThreadStackSnapshot rxThreadStackSnapshot() const {
